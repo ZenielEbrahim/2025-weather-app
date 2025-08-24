@@ -45,23 +45,27 @@ app.get('/help', (req,res)=>{
 })
 app.get('/weather', (req, res)=>{
     if(!req.query.address){
+        res.setHeader('Content-Type', 'application/json');
         return res.send({
+            
             error:'Please provide an address'
         })
     }
    
     geocode(req.query.address,(error,{latitude, longitude,location}={})=>{
   if(error){
-    return res.send({error:error})
+    res.setHeader('Content-Type', 'application/json');
+  return res.send({error:error})
   }
 
   
     forecast( latitude,longitude, (error, data) => {
         if(error){
-            
-            return res.send({error:error})
+            res.setHeader('Content-Type', 'application/json');
+        return  res.send({error:error})
         }
-        
+    
+      res.setHeader('Content-Type', 'application/json');
     res.send({location:location, forecast:data, address:req.query.address})
   console.log(location)
   console.log( data)
