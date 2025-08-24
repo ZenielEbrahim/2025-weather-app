@@ -1,10 +1,9 @@
 const request = require('request')
+require('dotenv').config()
 
-const api_key1 = '6fc77c9fc3f94387a1f020d046f4d688'
-
-
+const accessKey =process.env.WEATHER_API_KEY
 const forecast = (latitude, longitude, callback)=>{
-const url = `https://api.weatherstack.com/current?access_key=5aad079e244e754d0160a7faa68d8c95&query=${latitude},${longitude}&units=m`
+const url = `https://api.weatherstack.com/current?access_key=${accessKey}&query=${latitude},${longitude}&units=m`
     request({url,json:true}, (error, {body})=>{
 
 

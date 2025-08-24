@@ -1,7 +1,9 @@
 const request = require('request')
+require('dotenv').config()
+const geoKey = process.env.GEO_CODE_KEY
 
 const geocode = (address, callback)=>{
-     const url =`https://api.opencagedata.com/geocode/v1/json?q=${encodeURIComponent(address)}&key=6fc77c9fc3f94387a1f020d046f4d688&limit=1`
+     const url =`https://api.opencagedata.com/geocode/v1/json?q=${encodeURIComponent(address)}&key=${geoKey}&limit=1`
 
     request({url, json:true},(error, {body}={})=>{
 
